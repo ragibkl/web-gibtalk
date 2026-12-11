@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>ragibkl/renovate-config"]
+  "extends": ["github>ragibkl/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Hold TypeScript at 6: `astro check` (run by `npm run build`) refuses TypeScript 7 ('astro check does not currently support TypeScript 7.0'), and @astrojs/check 0.9.12 declares typescript ^5 || ^6. Astro points 7.1+ users to the experimental @astrojs/ts-content-mapper instead. Lift by hand once that path is settled. Same rule as web-bancuh.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    }
+  ]
 }
